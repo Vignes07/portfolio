@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
@@ -6,11 +6,87 @@
 
 @layer base {
   html {
-    @apply text-[#444452];
-    @apply tracking-[-0.15px];
-    @apply font-poppins;
-    @apply leading-[20px];
+    @apply font-poppins tracking-[-0.15px];
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .section {
+    @apply mx-auto grid max-w-6xl grid-cols-1 gap-5 px-5 py-14 md:px-8 md:py-16 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-12 lg:px-12 lg:py-20 xl:gap-20;
+  }
+
+  .section-label {
+    @apply text-sm font-semibold tracking-widest text-accent dark:text-accent-light md:text-base lg:pt-1 lg:text-right;
+  }
+
+  .section-body {
+    @apply w-full min-w-0 max-w-4xl text-sm md:text-base;
+  }
+
+  .nav-link {
+    @apply transition-colors hover:text-accent dark:hover:text-accent-light;
+  }
+
+  .stat {
+    @apply rounded-xl border border-slate-200 p-4 dark:border-slate-700;
+  }
+
+  .timeline-item {
+    @apply relative;
+  }
+
+  .timeline-item::before {
+    content: "";
+    @apply absolute -left-[1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-white dark:border-accent-light dark:bg-[#171c28] md:-left-[2.35rem];
+  }
+
+  .job-head {
+    @apply flex flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-4;
+  }
+
+  .job-date {
+    @apply shrink-0 text-sm font-light opacity-80 md:text-right;
+  }
+
+  .bullets {
+    @apply mt-3 list-disc space-y-2 pl-5 font-light leading-relaxed marker:text-accent dark:marker:text-accent-light;
+  }
+
+  .card {
+    @apply flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 p-5 transition hover:border-accent/60 hover:shadow-lg hover:shadow-blue-500/5 dark:border-slate-700 dark:hover:border-accent-light/60 md:p-6;
+  }
+
+  .card-head {
+    @apply flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between;
+  }
+
+  .badge {
+    @apply w-fit rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent dark:bg-accent-light/10 dark:text-accent-light;
+  }
+
+  .tags {
+    @apply mt-auto flex flex-wrap gap-2 pt-2;
+  }
+
+  .tags > span,
+  .tags > li {
+    @apply rounded-md border border-accent px-2 py-0.5 text-xs tracking-wide text-accent dark:border-accent-light dark:text-accent-light md:text-sm;
+  }
+
+  .skill-title {
+    @apply mb-3 text-sm font-semibold uppercase tracking-wider;
+  }
+}
+
+#site-header.is-scrolled {
+  @apply border-slate-200 dark:border-slate-800;
 }
 
 ::-webkit-scrollbar {
@@ -24,18 +100,30 @@
   background-color: #444452;
 }
 
-.scroll {
+/* Hidden only when JS is running, so content stays visible without it. */
+.js .reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 1s ease, transform 1s ease;
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.scroll.appear {
+.js .reveal.appear {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-.dark {
-  background-color: #171c28;
-  color: white;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-waving-hand {
+    animation: none;
+  }
 }

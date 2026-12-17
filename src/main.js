@@ -1,51 +1,59 @@
+const root = document.documentElement;
 const toggleCheckbox = document.getElementById("toggleCheckbox");
-const sunIcon = document.getElementById("sun");
-const moonIcon = document.getElementById("moon");
 
-if (
-  window.matchMedia &&
-  window.matchMedia("(prefers-color-scheme: dark)").matches
-) {
-  toggleCheckbox.checked = "true";
-  const body = document.body;
-
-  body.style.backgroundColor = "#171c28";
-  body.style.color = "white";
-  sunIcon.style.color = "white";
-  moonIcon.style.color = "white";
-}
+toggleCheckbox.checked = root.classList.contains("dark");
 
 toggleCheckbox.addEventListener("change", function () {
-  const body = document.body;
-  if (this.checked) {
-    body.style.backgroundColor = "#171c28";
-    body.style.color = "white";
-    sunIcon.style.color = "white";
-    moonIcon.style.color = "white";
-  } else {
-    body.style.backgroundColor = "#ffffff";
-    body.style.color = "#444452";
-    sunIcon.style.color = "#444452";
-    moonIcon.style.color = "#444452";
-  }
+  root.classList.toggle("dark", this.checked);
+  try {
+    localStorage.setItem("theme", this.checked ? "dark" : "light");
+  } catch (e) {}
 });
 
-const section = document.querySelectorAll(".scroll");
+// Follow the OS theme until the visitor picks one.
+if (window.matchMedia) {
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", function (e) {
+      let stored = null;
+      try {
+        stored = localStorage.getItem("theme");
+      } catch (err) {}
+      if (stored) return;
+      root.classList.toggle("dark", e.matches);
+      toggleCheckbox.checked = e.matches;
+    });
+}
 
-function checkSlide() {
-  section.forEach((box) => {
-    const slideInAt =
-      window.scrollY + window.innerHeight - box.clientHeight * 0.2;
-    const boxBottom = box.offsetTop + box.clientHeight;
-    const isHalfShown = slideInAt > box.offsetTop;
-    const isNotScrolledPast = window.scrollY < boxBottom;
-
-    if (isHalfShown && isNotScrolledPast) {
-      box.classList.add("appear");
-    } else {
-      box.classList.remove("appear");
-    }
+// Reveal sections as they scroll into view.
+const sections = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("appear");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+  );
+  sections.forEach(function (s) {
+    observer.observe(s);
+  });
+} else {
+  sections.forEach(function (s) {
+    s.classList.add("appear");
   });
 }
 
-window.addEventListener("scroll", checkSlide);
+// Header border once the page is scrolled.
+const header = document.getElementById("site-header");
+function onScroll() {
+  header.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+document.getElementById("year").textContent = new Date().getFullYear();

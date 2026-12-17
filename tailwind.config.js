@@ -1,15 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.html"],
+  content: ["./src/**/*.html", "./src/**/*.js"],
+  darkMode: "class",
   theme: {
     screens: {
-      sm: "320px",
-      md: "540px",
-      lg: "976px",
+      sm: "380px",
+      md: "640px",
+      lg: "1024px",
       xl: "1280px",
       xxl: "1536px",
     },
     extend: {
+      colors: {
+        accent: { DEFAULT: "#007bff", light: "#5aa9ff" },
+      },
       fontFamily: {
         poppins: ["Poppins", "sans-serif"],
       },
@@ -24,14 +28,9 @@ module.exports = {
           "60%": { transform: "rotate(0.0deg)" },
           "100%": { transform: "rotate(0.0deg)" },
         },
-        bounce: {
-          "0%, 100%": { transform: "translateY(0%)" },
-          "50%": { transform: "translateY(20%)" },
-        },
       },
       animation: {
         "waving-hand": "wave 3s linear infinite",
-        "bounce-arrow": "bounce 2s linear infinite",
       },
     },
   },
